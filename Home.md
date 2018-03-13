@@ -1,1 +1,1 @@
-Welcome to the Study wiki!
+用来记录本仓库的知识点，加上自己的理解。如有错误，欢迎指出。
