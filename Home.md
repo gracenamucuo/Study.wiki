@@ -2,4 +2,6 @@
 用来记录本仓库的知识点，加上自己的理解。如有错误，欢迎指出。
 
 ###  GCD  [Demo文章]
+###  NSOperation和NSOperationQueue相关 [NSOperation文章]
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
+[NSOperation文章]:https://www.jianshu.com/p/4443d668e931
