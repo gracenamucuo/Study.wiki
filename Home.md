@@ -1,4 +1,5 @@
-###iOS开发
+### iOS开发
+
 用来记录本仓库的知识点，加上自己的理解。如有错误，欢迎指出。
 
 ###  GCD  [Demo文章]
@@ -16,11 +17,12 @@
 而performSelector则可以，直接调用，可以不用声明，所以可以不用引入对应的头文件，可以做到一定程度的解耦。
 但是如果没有实现对应的方法的话，最后在运行的时候也是会报错的。
 ```
+---
 **不要在初始化方法和dealloc方法中调用setter或getter方法**
 
 > 子类重写了父类的setter方法，在父类的init方法中调用了setter方法，在初始化子类的时候，父类init中setter方法走的是子类重写的setter方法，此时，子类中的init方法还没有执行，即子类还没有初始化完成，就调用子类的方法，会出现未知的bug。
 > 同理，在父类的dealloc中调用存取方法时，如果子类中重写了该存取方法，执行父类的dealloc中的存取方法时，会调用子类的存取方法，此时子类已经释放了，可能会出现问题。
-
+---
 **load VS initialize**
 
 ||          +load |+ initialize|
@@ -39,6 +41,10 @@
   }
 }
 ```
+---
+#### block和delegate的使用比较
+ 针对**结果**的行为用block；注重**过程状态**的的行为用delegate
+
 
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
