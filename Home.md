@@ -16,6 +16,30 @@
 而performSelector则可以，直接调用，可以不用声明，所以可以不用引入对应的头文件，可以做到一定程度的解耦。
 但是如果没有实现对应的方法的话，最后在运行的时候也是会报错的。
 ```
+**不要在初始化方法和dealloc方法中调用setter或getter方法**
+
+> 子类重写了父类的setter方法，在父类的init方法中调用了setter方法，在初始化子类的时候，父类init中setter方法走的是子类重写的setter方法，此时，子类中的init方法还没有执行，即子类还没有初始化完成，就调用子类的方法，会出现未知的bug。
+> 同理，在父类的dealloc中调用存取方法时，如果子类中重写了该存取方法，执行父类的dealloc中的存取方法时，会调用子类的存取方法，此时子类已经释放了，可能会出现问题。
+
+**load VS initialize**
+
+||          +load |+ initialize|
+:--:|:--:|:-:
+调用时机|    类被加载到runtime时|收到第一条消息时，如果没收到消息，就不会调用
+调用顺序|    父类->子类->分类 |父类->子类
+调用次数 |   1次             |可能会多次
+是否需要显示的调用父类实现 | 否  | 否
+是否沿用父类的实现        | 否   | 是
+分类中的实现      |  类和分类都执行| 覆盖类中的方法，只执行分类中的实现
+//保证initialize方法只执行一次
+```
+ + (void)initialize {
+  if (self == [ClassName self]) {//当为该类本身的时候执行
+    // ... do the initialization ...
+  }
+}
+```
+
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
 
