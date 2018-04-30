@@ -45,6 +45,16 @@
 #### block和delegate的使用比较
  针对**结果**的行为用block；注重**过程状态**的的行为用delegate
 
+---
+
+#### 手势的tips
+
+```   
+ CGPoint p1 = [gr locationInView:self.view];
+p1是手势落到所在view上的相对于view的坐标点。
+ CGPoint p2 = [gr translationInView:self.view];
+p2是手势滑动一下之后到的点相对于落在view上时那一点(p1)的相对坐标点。
+```
 
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
