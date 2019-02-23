@@ -85,15 +85,16 @@ cls = Nil;`
 
 `NSNull *nullObj = [NSNull null];`
 
-#### 关键字匹配字符串中的所有位置(NSRange)
+#### 搜索关键字匹配字符串中的所有位置(NSRange)
 ```
+NSString的分类
 - (NSArray *)arrayOfRangesWithKey:(NSString *)key
 {
     if (![self containsString:key]) {
         return @[];
     }
     NSMutableArray *array = [NSMutableArray array];
-    NSString *str = self;
+    NSString *str = [self copy];
     NSInteger location = 0;
     while (str.length > 0 && [str containsString:key]) {
         NSRange range = [str rangeOfString:key];
