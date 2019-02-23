@@ -60,6 +60,19 @@ p1是手势落到所在view上的相对于view的坐标点。
  CGPoint p2 = [gr translationInView:self.view];
 p2是手势滑动一下之后到的点相对于落在view上时那一点(p1)的相对坐标点。
 ```
+```
+nil、Nil、NULL、NSNull的区别
+**nil：指向一个对象的空指针。**
+NSObject *obj = [NSObject new];  obj = nil;
+id obj1 = [NSObject new];   obj1 = nil;
+**Nil：指向一个类对象的空指针,表示对类对象进行清空赋值。**
+ Class cls = [Person class];  cls = Nil;
+**NULL：指向其他类型（如：基本类型、C类型）的空指针, 对非对象指针赋空值，C语言中防止野指针.**
+int a = 10; int *p = &a; p = NULL;
+**NSNull：是一种类型，表示空值的对象.**
+NSNull *nullObj = [[NSNull alloc]init];
+NSNull *nullObj = [NSNull null];
+```
 
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
