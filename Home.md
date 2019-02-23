@@ -85,6 +85,29 @@ cls = Nil;`
 
 `NSNull *nullObj = [NSNull null];`
 
+#### 关键字匹配字符串中的所有位置(NSRange)
+```
+- (NSArray *)arrayOfRangesWithKey:(NSString *)key
+{
+    if (![self containsString:key]) {
+        return @[];
+    }
+    NSMutableArray *array = [NSMutableArray array];
+    NSString *str = self;
+    NSInteger location = 0;
+    while (str.length > 0 && [str containsString:key]) {
+        NSRange range = [str rangeOfString:key];
+        str = [str substringFromIndex:(range.location + range.length)];
+        location += range.location + range.length;
+        range.location = location - key.length;
+        NSValue *value = [NSValue valueWithRange:range];
+        [array addObject:value];
+    }
+    return array;
+}
+
+
+```
 
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
