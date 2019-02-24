@@ -84,7 +84,7 @@ cls = Nil;`
 `NSNull *nullObj = [[NSNull alloc]init];`
 
 `NSNull *nullObj = [NSNull null];`
-
+---
 #### 搜索关键字匹配字符串中的所有位置(NSRange)
 ```
 NSString的分类
