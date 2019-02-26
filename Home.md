@@ -11,6 +11,7 @@
 ### [Masonry小记](https://www.jianshu.com/p/a1b2766977cc)
 ### [iOS对象拷贝](https://juejin.im/post/5c4ad0176fb9a049dc029d05)
 ### [为什么要三次握手🤝？？？](https://juejin.im/post/5c6faff751882549664ae1e1)
+### [四次挥手👋👋👋👋](https://juejin.im/post/5c7540aff265da2db2794169)
 ### [从输入网址到页面呈现](https://juejin.im/post/5c72a42e6fb9a049f571c705)
 ### [Runloop与performSelector](https://juejin.im/post/5c70b391e51d451646267db1)
 ### [Block记录](https://www.jianshu.com/p/8c015aa4673b)
