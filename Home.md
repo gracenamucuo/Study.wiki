@@ -18,6 +18,9 @@
 ### [Runloop与performSelector](https://juejin.im/post/5c70b391e51d451646267db1)
 ### [Block记录](https://www.jianshu.com/p/8c015aa4673b)
 ### [Xcode Tips](https://www.jianshu.com/p/2d0d72d1a6fe)
+-----
+##设计模式
+### [设计模式-观察者模式](https://juejin.im/post/5c7b28605188256fe0620006)
 
 ---
 **`正常的方法调用`和`performSelector`**
