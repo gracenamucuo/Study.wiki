@@ -119,6 +119,37 @@ NSString的分类
 
 ```
 
+----
+
+#### 寻找找界面上两个视图的最近父视图
+
+```
+- (UIView *)findNearestSuperViewFrom:(UIView *)aView to:(UIView *)bView {
+    
+    NSArray *aSuperViews = [self superViewsForView:aView];
+    NSArray *bSuperViews = [self superViewsForView:bView];
+    NSSet *set = [NSSet setWithArray:bSuperViews];
+    for (UIView *aSuperView in aSuperViews) {
+        if ([set containsObject:aSuperView]) {
+            return aSuperView;
+        }
+    }
+    return nil;
+}
+
+- (NSArray<UIView *> *)superViewsForView:(UIView *)subView {
+    NSMutableArray *views = [NSMutableArray array];
+    subView = subView.superview;
+    while (subView != nil) {
+        [views addObject:subView];
+        subView = subView.superview;
+    }
+    return [views copy];
+}
+
+
+```
+
 [Demo文章]:https://www.jianshu.com/p/d0b4ad86c12b
 [NSOperation文章]:https://www.jianshu.com/p/4443d668e931
 
