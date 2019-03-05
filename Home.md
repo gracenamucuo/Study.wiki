@@ -21,7 +21,7 @@
 -----
 ## 设计模式
 ### [设计模式-观察者模式](https://juejin.im/post/5c7b28605188256fe0620006)
-
+### [设计模式-装饰者模式](https://juejin.im/post/5c7c8c0df265da2d96182bc1)
 ---
 **`正常的方法调用`和`performSelector`**
 ```
